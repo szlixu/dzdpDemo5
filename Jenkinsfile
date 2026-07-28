@@ -31,8 +31,6 @@ pipeline {
         // Harbor私有仓库配置
         HARBOR_ADDR    = "harbor.3d7efcc8.ecs.wezhan.cn"
         HARBOR_PROJECT = "library"
-        // 凭据类型：用户名密码，ID=docker-registry-credentials
-        DOCKER_CREDS   = credentials('docker-registry-credentials')
         // 镜像tag：git短commit（推荐，代码可追溯）
         IMAGE_TAG      = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
         // 完整镜像名称（带Harbor仓库地址）
@@ -92,11 +90,13 @@ pipeline {
 
         stage('4. 登录Harbor私有镜像仓库') {
             steps {
-                script {
-                    // 拆分账号密码
-                    def (dockerUser, dockerPwd) = DOCKER_CREDS.split(':')
+                withCredentials([usernamePassword(
+                    credentialsId: 'docker-registry-credentials',
+                    usernameVariable: 'HARBOR_USER',
+                    passwordVariable: 'HARBOR_PASS'
+                )]) {
                     sh """
-                        docker login ${HARBOR_ADDR} -u ${dockerUser} -p ${dockerPwd}
+                        docker login ${HARBOR_ADDR} -u ${HARBOR_USER} -p ${HARBOR_PASS}
                     """
                 }
             }
@@ -162,15 +162,15 @@ pipeline {
     post {
         always {
             // 退出登录Harbor，清理凭证
-            sh "docker logout ${HARBOR_ADDR} || true"
+            sh "docker logout ${env.HARBOR_ADDR} || true"
             cleanWs() // 清理工作目录释放磁盘
         }
         success {
             echo """
                 =============================================
                 流水线执行成功！
-                后端镜像: ${BACKEND_IMAGE}
-                前端镜像: ${FRONTEND_IMAGE}
+                后端镜像: ${env.BACKEND_IMAGE}
+                前端镜像: ${env.FRONTEND_IMAGE}
                 构建地址: ${env.BUILD_URL}
                 =============================================
             """
@@ -185,7 +185,7 @@ pipeline {
                     任务名称：${env.JOB_NAME}
                     构建编号：${env.BUILD_NUMBER}
                     构建地址：${env.BUILD_URL}
-                    镜像TAG：${IMAGE_TAG}
+                    镜像TAG：${env.IMAGE_TAG}
                     部署环境：${params.BUILD_ENV}
                 """
         }
