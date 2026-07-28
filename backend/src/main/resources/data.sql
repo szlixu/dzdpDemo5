@@ -1,3 +1,5 @@
+USE dzdp5;
+
 INSERT INTO tb_category (name, icon, sort) VALUES
 ('美食', '/icons/food.png', 1),
 ('休闲娱乐', '/icons/entertainment.png', 2),

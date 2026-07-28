@@ -27,7 +27,8 @@ CREATE TABLE IF NOT EXISTS tb_shop (
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     is_deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除标记',
-    INDEX idx_shop_category_id (category_id)
+    INDEX idx_shop_category_id (category_id),
+    CONSTRAINT fk_shop_category FOREIGN KEY (category_id) REFERENCES tb_category(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS tb_review (
@@ -40,5 +41,6 @@ CREATE TABLE IF NOT EXISTS tb_review (
     create_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     update_time DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     is_deleted TINYINT NOT NULL DEFAULT 0 COMMENT '逻辑删除标记',
-    INDEX idx_review_shop_id (shop_id)
+    INDEX idx_review_shop_id (shop_id),
+    CONSTRAINT fk_review_shop FOREIGN KEY (shop_id) REFERENCES tb_shop(id) ON DELETE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

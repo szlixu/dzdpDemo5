@@ -9,10 +9,12 @@ spring:
       data-locations: classpath:data.sql
       encoding: UTF-8
   datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://118.145.239.208:3306/dzdp5?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    driver-class-name: org.mariadb.jdbc.Driver
+    url: jdbc:mariadb://8.148.233.115:3306/dzdp5?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
     username: dbadmin
     password: dbadmin@2026
+    hikari:
+      connection-init-sql: SET NAMES utf8mb4
 
 mybatis-plus:
   mapper-locations: classpath*:/mapper/**/*.xml
