@@ -36,8 +36,8 @@ pipeline {
         // 镜像tag：git短commit（推荐，代码可追溯）
         IMAGE_TAG      = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
         // 完整镜像名称（带Harbor仓库地址）
-        BACKEND_IMAGE  = "${HARBOR_ADDR}/${HARBOR_PROJECT}/dzdp-backend:${IMAGE_TAG}"
-        FRONTEND_IMAGE = "${HARBOR_ADDR}/${HARBOR_PROJECT}/dzdp-frontend:${IMAGE_TAG}"
+        BACKEND_IMAGE  = "${env.HARBOR_ADDR}/${env.HARBOR_PROJECT}/dzdp-backend:${env.IMAGE_TAG}"
+        FRONTEND_IMAGE = "${env.HARBOR_ADDR}/${env.HARBOR_PROJECT}/dzdp-frontend:${env.IMAGE_TAG}"
     }
 
     stages {
