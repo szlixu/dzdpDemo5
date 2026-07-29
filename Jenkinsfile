@@ -37,14 +37,14 @@ pipeline {
         stage('1. 拉取GitHub代码') {
             steps {
                 checkout scm
-                sh '''
+                sh """
                     echo "===== 环境信息 ====="
                     echo "镜像版本TAG: ${IMAGE_TAG}"
                     echo "部署环境: ${params.BUILD_ENV}"
                     java -version
                     mvn -v
                     node -v
-                '''
+                """
             }
         }
 
