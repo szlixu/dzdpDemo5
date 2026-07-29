@@ -29,7 +29,7 @@ pipeline {
         NODE_HOME      = tool 'nodejs'
         
         // Harbor私有仓库配置
-        HARBOR_ADDR    = "harbor.3d7efcc8.ecs.wezhan.cn"
+        HARBOR_ADDR    = "192.168.0.225"
         HARBOR_PROJECT = "library"
         // 镜像tag：git短commit（推荐，代码可追溯）
         IMAGE_TAG      = sh(script: "git rev-parse --short HEAD", returnStdout: true).trim()
