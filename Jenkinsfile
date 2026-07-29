@@ -23,10 +23,10 @@ pipeline {
         BACKEND_DIR    = 'backend'
         FRONTEND_DIR   = 'frontend'
         
-        // 全局工具（和Jenkins全局工具配置名称保持一致：jdk17 / maven3 / nodejs）
-        JAVA_HOME      = tool 'jdk17'
-        MAVEN_HOME     = tool 'maven3'
-        NODE_HOME      = tool 'nodejs'
+        // 全局工具（请与Jenkins > 全局工具配置中的名称保持一致）
+        JAVA_HOME      = tool name: 'jdk17', type: 'jdk'
+        MAVEN_HOME     = tool name: 'maven3', type: 'maven'
+        NODE_HOME      = tool name: 'nodejs', type: 'nodejs'
         
         // Harbor私有仓库配置
         HARBOR_ADDR    = "192.168.0.225"
