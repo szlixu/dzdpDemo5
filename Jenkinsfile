@@ -178,18 +178,16 @@ pipeline {
             """
         }
         failure {
-            echo "流水线构建失败，请查看控制台日志排查问题"
-            // 构建失败邮件通知
-            mail to: 'dev-team@example.com',
-                subject: "【构建失败】${env.JOB_NAME} #${env.BUILD_NUMBER}",
-                body: """
-                    项目构建失败！
-                    任务名称：${env.JOB_NAME}
-                    构建编号：${env.BUILD_NUMBER}
-                    构建地址：${env.BUILD_URL}
-                    镜像TAG：${env.IMAGE_TAG}
-                    部署环境：${params.BUILD_ENV}
-                """
+            echo """
+                =============================================
+                流水线构建失败，请查看控制台日志排查问题
+                任务名称：${env.JOB_NAME}
+                构建编号：${env.BUILD_NUMBER}
+                构建地址：${env.BUILD_URL}
+                镜像TAG：${env.IMAGE_TAG}
+                部署环境：${params.BUILD_ENV}
+                =============================================
+            """
         }
     }
 }
