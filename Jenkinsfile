@@ -161,9 +161,11 @@ pipeline {
 
     post {
         always {
-            // 退出登录Harbor，清理凭证
-            sh "docker logout ${env.HARBOR_ADDR} || true"
-            cleanWs() // 清理工作目录释放磁盘
+            // 退出登录Harbor，清理凭证（需node上下文才能执行sh）
+            node {
+                sh "docker logout ${env.HARBOR_ADDR} || true"
+                cleanWs() // 清理工作目录释放磁盘
+            }
         }
         success {
             echo """
