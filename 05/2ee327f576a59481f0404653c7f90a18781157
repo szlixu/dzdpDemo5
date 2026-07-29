@@ -1,0 +1,12 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "052ee327f576a59481f0404653c7f90a18781157",
+  "prompts": {},
+  "humans": {
+    "h_42ed10bcf7e394": {
+      "author": "szlixu <lixu_520@126.com>"
+    }
+  }
+}
