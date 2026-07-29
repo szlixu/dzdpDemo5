@@ -1,5 +1,5 @@
 # ====== 构建阶段 ======
-FROM node:22-alpine AS builder
+FROM node:20.20.2-alpine AS builder
 
 WORKDIR /app
 COPY package.json package-lock.json ./
