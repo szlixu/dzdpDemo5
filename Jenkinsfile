@@ -23,9 +23,6 @@ pipeline {
         BACKEND_DIR    = 'backend'
         FRONTEND_DIR   = 'frontend'
         
-        // 全局工具（请与Jenkins > 全局工具配置中的名称保持一致）
-        JAVA_HOME      = tool name: 'jdk17', type: 'jdk'
-        
         // Harbor私有仓库配置
         HARBOR_ADDR    = "192.168.0.225"
         HARBOR_PROJECT = "library"
@@ -42,7 +39,6 @@ pipeline {
                 checkout scm
                 sh '''
                     echo "===== 环境信息 ====="
-                    echo "JDK路径: ${JAVA_HOME}"
                     echo "镜像版本TAG: ${IMAGE_TAG}"
                     echo "部署环境: ${params.BUILD_ENV}"
                     java -version
