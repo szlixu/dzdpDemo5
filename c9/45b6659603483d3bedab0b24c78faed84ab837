@@ -1,0 +1,14 @@
+Jenkinsfile
+  h_42ed10bcf7e394 165
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "c945b6659603483d3bedab0b24c78faed84ab837",
+  "prompts": {},
+  "humans": {
+    "h_42ed10bcf7e394": {
+      "author": "szlixu <lixu_520@126.com>"
+    }
+  }
+}
