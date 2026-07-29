@@ -1,0 +1,14 @@
+frontend/Dockerfile
+  h_42ed10bcf7e394 2
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.2",
+  "base_commit_sha": "ef19784a33fe823d26c639aacc907dc35cb7acaa",
+  "prompts": {},
+  "humans": {
+    "h_42ed10bcf7e394": {
+      "author": "szlixu <lixu_520@126.com>"
+    }
+  }
+}
